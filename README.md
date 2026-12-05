@@ -2,7 +2,14 @@
 
 Status: **inisiasi dan analisis kebutuhan — belum siap produksi**.
 
-Repositori ini dikembangkan untuk mendukung administrasi internal pemerintahan desa: pengelolaan akun dan kewenangan petugas, data administrasi yang diperlukan, arsip, surat masuk/keluar, disposisi, kegiatan, laporan operasional, dan audit aktivitas.
+Aplikasi web internal untuk mendukung administrasi satu pemerintahan desa: pengelolaan akun dan kewenangan petugas, data administrasi yang diperlukan, arsip, surat masuk/keluar, disposisi, kegiatan, laporan operasional, dan audit aktivitas.
+
+## Cakupan
+
+- **Satu desa** pada tahap awal; tidak membangun multi-tenant.
+- Pengguna utama adalah petugas/perangkat desa sesuai penetapan kewenangan.
+- Data dan dokumen dibatasi berdasarkan peran, tugas, dan klasifikasi.
+- Penggunaan data penduduk nyata ditunda sampai dasar kewenangan, tujuan, atribut minimum, dan aturan retensi disetujui.
 
 ## Prinsip pengembangan
 
@@ -32,16 +39,18 @@ Di luar tahap pertama: portal layanan mandiri masyarakat, pembayaran, pengelolaa
 ## Dokumen proyek
 
 - [Spesifikasi kebutuhan awal](docs/01-spesifikasi-kebutuhan-awal.md)
+- [Rancangan arsitektur awal](docs/02-arsitektur-awal.md)
 
 ## Tahapan proyek
 
 - [x] Membuat repository dan piagam proyek.
-- [x] Menetapkan ruang lingkup awal administrasi pemerintahan.
+- [x] Menetapkan ruang lingkup administrasi satu desa.
 - [x] Menulis spesifikasi kebutuhan awal dan kontrol risiko.
+- [x] Menyusun proposal arsitektur teknis awal.
 - [ ] Memvalidasi proses bisnis, kewenangan, jenis surat, dan klasifikasi arsip.
 - [ ] Menetapkan matriks peran-hak akses dan aturan data.
-- [ ] Memilih arsitektur, stack teknologi, hosting, dan anggaran operasional.
-- [ ] Merancang model data, threat model, audit log, dan backup.
+- [ ] Memilih stack final, hosting, dan anggaran operasional.
+- [ ] Merancang model data rinci, threat model, audit log, dan backup.
 - [ ] Membangun prototipe menggunakan data sintetis.
 - [ ] Pengujian fungsional, keamanan, aksesibilitas, dan pemulihan.
 - [ ] Uji penerimaan bersama calon pengguna.
