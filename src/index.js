@@ -47,7 +47,7 @@ let archiveDocs=[
 {id:'ARS-004',name:'Laporan Kegiatan Bulanan',category:'Laporan',date:'25 Nov 2026',size:'410 KB',type:'PDF'},
 {id:'ARS-005',name:'Dokumentasi Kegiatan Desa',category:'Foto',date:'20 Nov 2026',size:'1,2 MB',type:'JPG'}
 ];
-const archiveMarkup=()=>`
+const archiveMarkup=()=>\`
 <div class="heading"><div><div class="eyebrow">Manajemen dokumen</div><h1>Arsip Dokumen</h1><div class="muted">Pusat pencatatan dan penelusuran dokumen administrasi desa.</div></div><div class="date">▤ &nbsp; Modul Arsip</div></div>
 <div class="notice"><span>ⓘ</span><span><b>Mode pratinjau.</b> Daftar arsip berisi data contoh. Berkas yang dipilih belum diunggah ke penyimpanan server.</span></div>
 <div class="archive-summary">
@@ -62,14 +62,14 @@ const archiveMarkup=()=>`
 <div class="archive-toolbar"><input id="archiveSearch" placeholder="Cari nama atau nomor arsip..." aria-label="Cari arsip"><select id="archiveCategory" aria-label="Filter kategori"><option value="">Semua kategori</option><option>Peraturan</option><option>Berita Acara</option><option>Surat Keputusan</option><option>Laporan</option><option>Foto</option><option>Dokumen Unggahan</option></select></div>
 <div class="tablewrap"><table class="archive-table"><thead><tr><th>DOKUMEN</th><th>NOMOR ARSIP</th><th>KATEGORI</th><th>TANGGAL</th><th>UKURAN</th><th>STATUS</th></tr></thead><tbody id="archiveRows"></tbody></table></div>
 <div id="archiveCount" class="subtle" style="padding-top:13px"></div></section>
-<div class="footnote">DESA DIGITAL · Modul Arsip Dokumen · Data pratinjau belum tersimpan permanen</div>`;
+<div class="footnote">DESA DIGITAL · Modul Arsip Dokumen · Data pratinjau belum tersimpan permanen</div>\`;
 function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function paintArchives(){
  const q=(document.getElementById('archiveSearch')?.value||'').toLowerCase();
  const cat=document.getElementById('archiveCategory')?.value||'';
  const list=archiveDocs.filter(d=>(!cat||d.category===cat)&&(!q||[d.name,d.id,d.category].join(' ').toLowerCase().includes(q)));
  const rows=document.getElementById('archiveRows');
- rows.innerHTML=list.length?list.map(d=>`<tr><td><div class="filecell"><span class="filetype">${esc(d.type)}</span><span><b>${esc(d.name)}</b><small>Dokumen administrasi</small></span></div></td><td>${esc(d.id)}</td><td>${esc(d.category)}</td><td>${esc(d.date)}</td><td>${esc(d.size)}</td><td><span class="pill green">Contoh / Lokal</span></td></tr>`).join(''):'<tr><td colspan="6" class="archive-empty">Tidak ada dokumen yang cocok dengan pencarian.</td></tr>';
+ rows.innerHTML=list.length?list.map(d=>\`<tr><td><div class="filecell"><span class="filetype">\${esc(d.type)}</span><span><b>\${esc(d.name)}</b><small>Dokumen administrasi</small></span></div></td><td>\${esc(d.id)}</td><td>\${esc(d.category)}</td><td>\${esc(d.date)}</td><td>\${esc(d.size)}</td><td><span class="pill green">Contoh / Lokal</span></td></tr>\`).join(''):'<tr><td colspan="6" class="archive-empty">Tidak ada dokumen yang cocok dengan pencarian.</td></tr>';
  document.getElementById('archiveCount').textContent='Menampilkan '+list.length+' dari '+archiveDocs.length+' dokumen dalam daftar.';
  document.getElementById('archiveTotal').textContent=archiveDocs.length;
  document.getElementById('sessionUploads').textContent=archiveDocs.filter(d=>d.local).length;
@@ -80,7 +80,7 @@ function bindArchive(){
  document.getElementById('addArchive').addEventListener('click',()=>{
   const input=document.getElementById('archiveFile');const files=Array.from(input.files||[]);
   if(!files.length){alert('Pilih minimal satu berkas terlebih dahulu.');return;}
-  const allowed=/\.(pdf|doc|docx|xls|xlsx|jpg|jpeg|png)$/i;
+  const allowed=/\\.(pdf|doc|docx|xls|xlsx|jpg|jpeg|png)$/i;
   const accepted=files.filter(file=>allowed.test(file.name)&&file.size<=10*1024*1024);
   const rejected=files.length-accepted.length;
   accepted.forEach(file=>{const ext=file.name.split('.').pop().toUpperCase();archiveDocs.unshift({id:'LOK-'+Date.now().toString().slice(-6)+'-'+Math.random().toString(36).slice(2,5).toUpperCase(),name:file.name,category:'Dokumen Unggahan',date:new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}),size:file.size<1024*1024?Math.max(1,Math.round(file.size/1024))+' KB':(file.size/1024/1024).toFixed(1)+' MB',type:ext,local:true});});
