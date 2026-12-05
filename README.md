@@ -1,66 +1,67 @@
-# Aplikasi Layanan Pemerintahan Desa
+# Aplikasi Administrasi Pemerintahan Desa
 
-Status: **inisiasi proyek — belum siap produksi**.
+Status: **inisiasi dan analisis kebutuhan — belum siap produksi**.
 
-Repositori ini menjadi tempat pengembangan aplikasi layanan pemerintahan desa. Tujuan awalnya adalah membantu administrasi internal desa dan meningkatkan akses masyarakat terhadap informasi serta layanan, dengan tetap menjaga kerahasiaan data pribadi.
+Repositori ini dikembangkan untuk mendukung administrasi internal pemerintahan desa: pengelolaan akun dan kewenangan petugas, data administrasi yang diperlukan, arsip, surat masuk/keluar, disposisi, kegiatan, laporan operasional, dan audit aktivitas.
 
 ## Prinsip pengembangan
 
-- Utamakan kebutuhan dan alur kerja nyata perangkat desa serta masyarakat.
-- Terapkan hak akses minimum (least privilege), pencatatan aktivitas penting, validasi input, dan perlindungan data.
-- Jangan gunakan data penduduk asli pada lingkungan pengembangan atau demo.
-- Setiap fitur harus memiliki kriteria penerimaan dan pengujian.
+- Sesuaikan fitur dengan proses bisnis dan SOP desa yang telah divalidasi.
+- Terapkan hak akses minimum (least privilege) dan deny-by-default.
+- Catat tindakan penting agar perubahan dapat dipertanggungjawabkan.
+- Gunakan data sintetis pada development, demo, dan pengujian.
+- Jangan simpan rahasia aplikasi atau data pribadi nyata di repository.
 - Jangan menyatakan aplikasi aman atau siap produksi sebelum pengujian keamanan, pemulihan cadangan, dan uji penerimaan dilakukan.
 - Pisahkan konfigurasi rahasia dari kode sumber.
 
 ## Status saat ini
 
-Repositori sebelumnya kosong. Dokumen ini adalah artefak awal proyek, bukan aplikasi yang sudah berjalan.
+Repository baru memiliki dokumen perencanaan. **Belum ada aplikasi, API, database, autentikasi, maupun fitur yang dapat digunakan.**
 
-## Ruang lingkup awal yang diusulkan
+## Ruang lingkup tahap pertama
 
-1. Autentikasi dan manajemen akun petugas.
-2. Peran dan hak akses (misalnya administrator, operator, kepala desa, dan warga) — finalisasi setelah proses bisnis disepakati.
-3. Informasi publik desa.
-4. Pengajuan dan pelacakan layanan administrasi.
-5. Pengelolaan data internal dengan pembatasan akses ketat.
-6. Pengaduan/aspirasi masyarakat.
-7. Laporan operasional dan audit aktivitas.
+1. Manajemen akun, autentikasi, peran, dan hak akses petugas.
+2. Data administrasi internal dengan pembatasan akses.
+3. Administrasi arsip dan dokumen.
+4. Surat masuk, surat keluar, dan disposisi.
+5. Administrasi kegiatan dan laporan operasional.
+6. Audit aktivitas dan dukungan operasional.
 
-**Catatan penting:** Data kependudukan dan dokumen pribadi tidak boleh otomatis dipublikasikan. Kebutuhan, dasar pemrosesan, retensi, akses, dan prosedur koreksi/penghapusan data harus ditetapkan sebelum fitur data warga dibangun.
+Di luar tahap pertama: portal layanan mandiri masyarakat, pembayaran, pengelolaan keuangan desa, tanda tangan elektronik tersertifikasi, dan integrasi sistem pemerintah lain. Fitur tersebut memerlukan kajian dan persetujuan tersendiri.
+
+## Dokumen proyek
+
+- [Spesifikasi kebutuhan awal](docs/01-spesifikasi-kebutuhan-awal.md)
 
 ## Tahapan proyek
 
-- [x] Membuat repositori dan dokumen awal.
-- [ ] Menggali proses bisnis, pengguna, dan jenis layanan desa.
-- [ ] Menyusun spesifikasi kebutuhan dan kriteria penerimaan.
-- [ ] Memilih arsitektur, stack teknologi, dan strategi hosting.
-- [ ] Merancang model data, hak akses, audit log, dan kebijakan backup.
-- [ ] Membangun prototipe alur inti.
+- [x] Membuat repository dan piagam proyek.
+- [x] Menetapkan ruang lingkup awal administrasi pemerintahan.
+- [x] Menulis spesifikasi kebutuhan awal dan kontrol risiko.
+- [ ] Memvalidasi proses bisnis, kewenangan, jenis surat, dan klasifikasi arsip.
+- [ ] Menetapkan matriks peran-hak akses dan aturan data.
+- [ ] Memilih arsitektur, stack teknologi, hosting, dan anggaran operasional.
+- [ ] Merancang model data, threat model, audit log, dan backup.
+- [ ] Membangun prototipe menggunakan data sintetis.
 - [ ] Pengujian fungsional, keamanan, aksesibilitas, dan pemulihan.
 - [ ] Uji penerimaan bersama calon pengguna.
-- [ ] Persiapan operasional, pelatihan, dan pemeliharaan.
+- [ ] Persetujuan sebelum penggunaan data nyata dan operasional.
 
-## Risiko yang harus ditangani
+## Risiko utama
 
-- Kebocoran NIK, alamat, nomor kontak, dokumen, atau data keluarga.
-- Akun petugas diambil alih atau hak akses terlalu luas.
-- Kesalahan data dan perubahan data tanpa jejak audit.
-- Pengajuan layanan tidak tercatat atau statusnya tidak jelas.
-- Backup tersedia tetapi tidak dapat dipulihkan.
-- Ketergantungan pada satu pengembang atau vendor.
-- Infrastruktur internet/perangkat desa tidak stabil.
-- Ketidaksesuaian proses digital dengan ketentuan dan prosedur administrasi yang berlaku.
+- Kebocoran data pribadi atau dokumen administrasi.
+- Penyalahgunaan akun atau hak akses yang terlalu luas.
+- Data lama tidak akurat, ganda, atau tidak memiliki sumber yang jelas.
+- Perubahan data tanpa jejak audit yang memadai.
+- Backup tidak dapat dipulihkan ketika dibutuhkan.
+- Ketergantungan pada satu pengembang atau penyedia hosting.
+- Gangguan listrik, internet, perangkat, dan dukungan teknis.
+- Sistem digital tidak sesuai SOP atau kewenangan administrasi.
 
-## Gerbang keputusan
+## Gerbang sebelum produksi
 
-Sebelum implementasi fitur yang menyimpan data pribadi atau sebelum aplikasi dipublikasikan, pemilik proyek harus menyetujui:
-- proses bisnis dan penanggung jawab data;
-- kategori data yang dikumpulkan dan alasan pengumpulannya;
-- peran pengguna dan batas akses;
-- kebijakan retensi, koreksi, ekspor, dan penghapusan;
-- lokasi hosting, pengelola infrastruktur, biaya, serta prosedur insiden.
+Sebelum data nyata diproses atau aplikasi dipublikasikan, pemilik proyek harus menyetujui proses bisnis, dasar kewenangan pemrosesan data, kategori dan retensi data, matriks akses, lokasi hosting, biaya operasional, prosedur insiden, dan penanggung jawab sistem.
 
 ## Kontribusi dan pelaporan
 
-Perubahan harus dilakukan bertahap, disertai catatan perubahan dan pengujian yang relevan. Temuan yang belum diverifikasi harus dinyatakan sebagai asumsi, bukan fakta.
+Setiap perubahan harus memiliki tujuan, catatan perubahan, dan pengujian yang relevan. Asumsi dan temuan yang belum diverifikasi harus dinyatakan secara terbuka.
